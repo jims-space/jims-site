@@ -96,3 +96,10 @@ body{--star:var(--blue)}.pale{--star:#2a5f9c}
 @keyframes b-out{to{clip-path:inset(100% 0 0 0);visibility:hidden}}@keyframes b-edge{0%{opacity:1;top:0}99%{opacity:1}to{top:100%;opacity:0}}@keyframes b-grow{from{transform:scaleY(0)}}@keyframes b-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes b-dot{0%{stroke-dashoffset:0;opacity:1}98%{opacity:1}to{stroke-dashoffset:-1;opacity:0}}@keyframes b-scan{0%{opacity:1;transform:none}99%{opacity:1}to{opacity:0;transform:translateY(192px)}}@keyframes b-star{from{transform:rotate(120deg) scale(0)}}@keyframes b-on{from{opacity:0}}
 @media print{#boot,.still{display:none!important}}
 @media(min-width:901px){.lead.cap>img,.lead.cap>.bgv{transform:scaleX(-1)}}@media(max-aspect-ratio:1/1){.q>img,.q>.bgv{filter:brightness(.78)}}
+
+.yrs .hush{text-align:center}.yrs figcaption{color:var(--ash);font-size:16px;margin-top:14px;text-align:center}
+.film{display:block;width:100%;max-width:1500px;height:auto;aspect-ratio:16/9;background:#000}.under{margin-top:18px;color:var(--ash)}.under a{color:var(--bone)}.steps li>h3{align-self:center}
+.ind{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,6vw,110px);align-items:center}.ind fieldset{border:0;padding:0;margin:30px 0 24px}.ind legend{font-weight:600;padding:0;margin-bottom:8px}.tk{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}.tk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}.nm{display:block;font-weight:600;margin-bottom:22px}.nm input{display:block;width:100%;margin-top:7px;padding:14px;font:inherit;font-weight:400;background:#10161d;color:var(--bone);border:1px solid #4a5968}.nm input::placeholder{color:#8b97a2;opacity:1}.ind .btn{border:0;font:600 18px/1.5 var(--text);cursor:pointer}.done{min-height:1.6em;margin-top:14px;color:#8fbbe9}#cc{width:100%;height:auto;display:block}
+@media(max-width:900px){.ind{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px) and (max-width:1180px){header{font-size:15px;gap:16px}header nav{gap:16px}.portal{padding:9px 12px}}
+.yrs .hush img,.yrs img[src*=halo]{filter:none}
