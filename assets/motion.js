@@ -23,7 +23,7 @@
   };
   const watch = new IntersectionObserver(es => {
     for (const e of es) {
-      if (e.target === clip) { if (!e.isIntersecting) clip.pause(); else if (!less) clip.play().catch(() => {}); continue; }
+      if (e.target === clip) { if (!e.isIntersecting) clip.pause(); continue; }
       e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); go(e.target);
     }
   }, { rootMargin: '80px' });
