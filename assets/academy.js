@@ -6,7 +6,7 @@
   const standing = n => n === keys.length ? 'Graduate' : n > 9 ? 'Nearly useful' : n > 5 ? 'Coming along' : n > 2 ? 'Shows up' : n ? 'Awake' : 'Enrolled';
   let cur = '';
   const marks = () => {
-    const n = passed(); $('#apass').textContent = `${n} of ${keys.length}`; $('#astand').textContent = standing(n);
+    const n = passed(); $('#apass').textContent = `${n} of ${keys.length}`; $('#astand').textContent = standing(n); keys.forEach((k, i) => $('#pips').children[i].classList.toggle('ok', !!done[k]));
     document.querySelectorAll('.syl a').forEach(a => { const k = a.dataset.k; a.toggleAttribute('aria-current', k === cur); if (k === cur) a.setAttribute('aria-current', 'true'); a.classList.toggle('ok', !!done[k]); a.setAttribute('aria-label', `${C[k].c}, ${C[k].t}${done[k] ? ', passed' : ''}`); });
     const all = n === keys.length; $('#dip button').disabled = !all; $('#dwhy').textContent = all ? 'You’ve passed everything. The Academy is as surprised as you are.' : `Pass every course and the seal goes on. ${keys.length - n === 1 ? 'One to go.' : keys.length - n + ' to go.'}`; diploma();
   };
@@ -17,7 +17,7 @@
     if (done[cur]) { const a = el('a', 'Next: ' + C[u].t, 'btn'); a.href = '#' + u; n.append(a); }
   };
   const open = (k, move) => {
-    if (k === cur) return; cur = k; const c = C[k]; $('#lcode').textContent = c.c; $('#ltitle').textContent = c.t; $('#ldesc').textContent = c.d;
+    if (k === cur) return; cur = k; const c = C[k]; $('#lcode').textContent = c.c; $('#lsch').textContent = c.g; $('#ltitle').textContent = c.t; $('#ldesc').textContent = c.d;
     const hold = $('#lvideo'); hold.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); }); hold.textContent = '';
     const v = document.createElement('video'); Object.assign(v, { className: 'jv', playsInline: true, preload: 'none', controls: true, poster: BASE + k + '.jpg', src: BASE + k + '.mp4' }); v.setAttribute('width', 1920); v.setAttribute('height', 1080); v.setAttribute('aria-label', c.t); Object.assign(v.dataset, { tag: c.c, time: c.s, end: 'Pens out. There’s an exam.', next: 'Take the exam' });
     v.addEventListener('jims-next', () => { if (document.fullscreenElement) document.exitFullscreen(); $('#exam').scrollIntoView({ block: 'center' }); $('#exa input').focus({ preventScroll: true }); });
@@ -49,7 +49,10 @@
     c.save(); c.translate(840, 940); c.scale(.86, .86); if (all) { c.fillStyle = '#C0453B'; c.beginPath(); for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, r = i % 2 ? 112 : 126; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.fill(); c.strokeStyle = '#D8D6CC'; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 94, 0, 7); c.stroke(); c.scale(.62, .62); c.fillStyle = '#D8D6CC'; c.fill(J); c.fill(S); } else { c.strokeStyle = '#99978d'; c.lineWidth = 4; c.setLineDash([12, 12]); c.beginPath(); c.arc(0, 0, 110, 0, 7); c.stroke(); } c.restore();
     if (!all) text('Seal pending', 950, 26, '#77756c', { t: 1, w: 600 }); text('A Star Citizen fan diploma. It qualifies you for nothing.', 1106, 24, '#5f6365', { t: 1, w: 400 });
   }
-  who.oninput = diploma; $('#dip').onsubmit = e => { e.preventDefault(); diploma(); cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'jims-academy-diploma.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }); };
+  // One name for the student card and the diploma
+  const nm = $('#sid input'), rename = e => { const v = e.target.value; who.value = nm.value = v; try { localStorage.jimsStudent = v; } catch (x) {} diploma(); };
+  try { who.value = nm.value = localStorage.jimsStudent || ''; localStorage.jimsStudentNo = localStorage.jimsStudentNo || String(1000 + Math.random() * 9000 | 0); $('#sno').textContent = 'No. ' + localStorage.jimsStudentNo; } catch (e) { $('#sno').textContent = 'No. unknown'; }
+  who.oninput = nm.oninput = rename; $('#sid').onsubmit = e => e.preventDefault(); $('#dip').onsubmit = e => { e.preventDefault(); diploma(); cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'jims-academy-diploma.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }); };
   const h = location.hash.slice(1); open(C[h] ? h : keys.find(k => !done[k]) || keys[0], !!C[h]);
   Promise.all([document.fonts.load('500 80px Saira'), document.fonts.load('400 40px "IBM Plex Sans"'), document.fonts.load('600 40px "IBM Plex Sans"')]).then(diploma, () => {});
 })();
