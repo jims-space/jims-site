@@ -1,6 +1,6 @@
 // The academy: the course list and its filters, a lesson room for each film, the exams and the diploma. Progress stays in this browser.
 (() => {
-  const C = window.COURSES, keys = Object.keys(C), $ = s => document.querySelector(s), BASE = 'https://jims-space.github.io/training/';
+  const C = window.COURSES, keys = Object.keys(C), $ = s => document.querySelector(s), BASE = '/training/';
   let done = {}; try { done = JSON.parse(localStorage.jimsAcademy || '{}'); } catch (e) {}
   const passed = () => keys.filter(k => done[k]).length, el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; };
   const standing = n => n === keys.length ? 'Graduate' : n > 13 ? 'Nearly useful' : n > 7 ? 'Coming along' : n > 2 ? 'Shows up' : n ? 'Awake' : 'Enrolled';
