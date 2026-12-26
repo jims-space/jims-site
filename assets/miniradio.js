@@ -6,7 +6,7 @@
   let boss = null; try { boss = parent !== window && parent.jimsRadio; } catch {}
 
   // Inside the frame: this page only borrows the radio that is already on
-  if (boss) { if (btn) btn.onclick = e => { e.preventDefault(); boss.toggle(); }; window.jimsRadioLight = light; light(boss.on); return; }
+  if (boss) { if (btn) btn.onclick = e => { e.preventDefault(); boss.toggle(); }; window.jimsRadioLight = light; light(boss.on); boss.room(boss.up); return; }
   if (document.getElementById('dial')) { if (btn) btn.remove(); return; }
 
   const store = 'jims-radio', key = 'jimsRadio', svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
@@ -28,9 +28,11 @@
     au.onplay = () => { hush(); paint(); }; au.onpause = paint; au.onended = next; au.onplaying = () => { bad = 0; };
     au.onerror = () => { if (!cur) return; if (++bad < 4 && navigator.onLine) setTimeout(next, 900); else say('No signal', 'Check your connection'); };
     au.ontimeupdate = () => { if (!cur) return; $('.mr-s').value = au.currentTime; $('.mr-s').setAttribute('aria-valuetext', `${st.mm(au.currentTime)} of ${st.mm(cur.d)}`); $('time').textContent = st.mm(au.currentTime); };
-    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('up')));
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('up'))); room(true);
   }
   const say = (a, b) => { $('strong').textContent = a; $('.mr-b').textContent = b; };
+  // Tells the page (and the one it's framing) to keep its bottom edge clear on a phone
+  function room(on) { api.up = on; const h = on && box ? box.offsetHeight + 'px' : ''; for (const d of [document, frame && frame.contentDocument]) if (d) { d.documentElement.classList.toggle('mr-up', on); d.documentElement.style.setProperty('--mr', h); } }
   function paint() { const on = playing(); box.classList.toggle('on', on); $('.mr-p').setAttribute('aria-label', on ? 'Pause' : 'Play'); light(on); api.on = on; try { frame && frame.contentWindow.jimsRadioLight && frame.contentWindow.jimsRadioLight(on); } catch {} }
   function load(k, t = 0) {
     cur = S.I[k]; au.src = `/radio/a/${k}.mp3`; if (t) au.currentTime = t;
@@ -51,8 +53,8 @@
     // some browsers want a click on each new page before they allow sound
     p.catch(e => { if (e.name !== 'NotAllowedError') return; $('.mr-k').textContent = 'Click anywhere to carry on'; const go = ev => { removeEventListener('pointerdown', go, true); if (!ev.target.closest || !ev.target.closest('#mr')) au.play().catch(() => {}); }; addEventListener('pointerdown', go, true); au.addEventListener('playing', () => { removeEventListener('pointerdown', go, true); $('.mr-k').textContent = st.KIND[cur.type]; }, { once: true }); });
   }
-  function off() { au.pause(); au.onerror = au.onpause = null; au.removeAttribute('src'); cur = null; past = []; const b = box; b.classList.remove('up'); light(false); api.on = false; try { frame && frame.contentWindow.jimsRadioLight(false); } catch {} box = au = null; if (S) S.q = ['l1']; try { sessionStorage.removeItem(key); } catch {} setTimeout(() => b.remove(), 350); if (btn && !frame) btn.focus({ preventScroll: true }); }
-  const api = window.jimsRadio = { on: false, toggle: () => box ? off() : start() };
+  function off() { au.pause(); au.onerror = au.onpause = null; au.removeAttribute('src'); cur = null; past = []; const b = box; b.classList.remove('up'); room(false); light(false); api.on = false; try { frame && frame.contentWindow.jimsRadioLight(false); } catch {} box = au = null; if (S) S.q = ['l1']; try { sessionStorage.removeItem(key); } catch {} setTimeout(() => b.remove(), 350); if (btn && !frame) btn.focus({ preventScroll: true }); }
+  const api = window.jimsRadio = { on: false, room, toggle: () => box ? off() : start() };
   if (btn) btn.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); api.toggle(); };
 
   // Carry on from the last page, and leave a note for the next one
