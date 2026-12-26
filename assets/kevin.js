@@ -40,7 +40,7 @@
   if (location.pathname.replace(/\/$/, '/index').split('/').pop().replace('.html', '') !== at[0]) return;
   const b = document.createElement('button'); b.id = 'kev'; b.type = 'button'; b.setAttribute('aria-label', 'Something is hiding here'); b.innerHTML = J.kevin(); let spot;
   function place() {
-    const L = [...document.querySelectorAll('main .shot,main .post .shot,main figure,main .paper,main section+section,main .btn,body>footer')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 120 && r.top + scrollY > 420; }); if (!L.length) return; if (!spot || !spot.isConnected) spot = L[hash(day) % L.length];
+    const L = [...document.querySelectorAll('main .shot,main .post .shot,main figure,main .paper,main section+section,main .btn,body>footer')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 120 && r.top + scrollY > 420; }); if (!L.length) return; if (!spot || !spot.isConnected || !spot.getClientRects().length) spot = L[hash(day) % L.length];
     const r = spot.getBoundingClientRect(), w = b.offsetWidth || 58, h = b.offsetHeight || 102, f = .6 + (hash(day + 7) % 34) / 100; b.style.transform = `translate(${Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + (r.width - w) * f)))}px,${Math.round(r.top + scrollY - h)}px)`;
   }
   const found = () => { const K = rec(); if (K.last !== day) { K.run = K.last === day - 1 ? K.run + 1 : 1; K.last = day; K.n++; J.keep('kevin', K); } b.classList.add('got'); b.setAttribute('aria-label', 'Kevin'); open(); };
