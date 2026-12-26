@@ -1,16 +1,8 @@
-# Jims website
+# jims-site
 
-The public website: services, corps, ranks, charter, history and news.
+The Jims website has moved to https://jims.space/, and its files are in [jims-space.github.io](https://github.com/jims-space/jims-space.github.io).
 
-Live at https://jims.space/jims-site/
-
-## Changing it
-
-Each page is a plain HTML file, so edit it and commit. Styles are in `assets/site.css`. There is no build step.
-
-To add a news post, copy one of the `news-*.html` files, change the words, then add a link to it in `news.html`.
-
-`brand-kit.html` and `video-maker.html` only forward to the other two repos.
+Every page here only forwards an old `/jims-site/` address to its new one, so links already posted keep working. Please leave this repo in place. The `assets/` folder stays for pictures and films that other sites already link to. Make changes in the other repo.
 
 ---
 
