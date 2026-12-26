@@ -2,7 +2,7 @@
 
 The public website: services, corps, ranks, charter, history and news.
 
-Live at https://jims-space.github.io/jims-site/
+Live at https://jims.space/jims-site/
 
 ## Changing it
 
